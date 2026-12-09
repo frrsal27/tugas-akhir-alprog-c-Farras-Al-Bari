@@ -9,7 +9,7 @@ struct dataLari {
     int jam, menit, detik;
     int totalDetik;
     int pace;
-};
+}; 
 
 struct dataLari data[MAX];
 int jumlah = 0;
@@ -35,6 +35,46 @@ int hitungPace(int totalDetik, float jarak) {
     return (totalDetik / jarak + 0.5);
 }
 
+void dataContoh() {
+    int i;
+
+    strcpy(data[0].tanggal, "01-12-2026");
+    data[0].jarak = 5.0;
+    data[0].jam = 0;
+    data[0].menit = 30;
+    data[0].detik = 0;
+
+    strcpy(data[1].tanggal, "03-12-2026");
+    data[1].jarak = 3.0;
+    data[1].jam = 0;
+    data[1].menit = 16;
+    data[1].detik = 30;
+
+    strcpy(data[2].tanggal, "05-12-2026");
+    data[2].jarak = 10.0;
+    data[2].jam = 1;
+    data[2].menit = 5;
+    data[2].detik = 0;
+
+    strcpy(data[3].tanggal, "06-12-2026");
+    data[3].jarak = 7.5;
+    data[3].jam = 0;
+    data[3].menit = 45;
+    data[3].detik = 0;
+
+    strcpy(data[4].tanggal, "08-12-2026");
+    data[4].jarak = 5.0;
+    data[4].jam = 0;
+    data[4].menit = 27;
+    data[4].detik = 30;
+
+    for (i = 0; i < 5; i++) {
+        data[i].totalDetik = data[i].jam * 3600 + data[i].menit * 60 + data[i].detik;
+        data[i].pace = hitungPace(data[i].totalDetik, data[i].jarak);
+    }
+    jumlah = 5;
+}
+
 void tambahData() {
     int i;
     char tanggal[20];
@@ -48,7 +88,6 @@ void tambahData() {
     printf("===== TAMBAH DATA LARI =====\n");
     printf("Tanggal (DD-MM-YYYY): ");
     scanf("%19s", tanggal);
-    while (getchar() != '\n');
 
     for (i = 0; i < jumlah; i++) {
         if (strcmp(data[i].tanggal, tanggal) == 0){
@@ -65,11 +104,12 @@ void tambahData() {
             printf("Masukkan angka yang benar!\n");
             while (getchar() != '\n');
             jarak = 0;
-        } else {
-            while (getchar() != '\n');
-            if (jarak <= 0 || jarak > 1000) {
-                printf("Jarak harus lebih dari 0 dan maksimal 1000 km!\n");
-            }
+        }
+
+        while (getchar() != '\n');
+
+        if (jarak <= 0 || jarak > 1000) {
+            printf("Jarak harus lebih dari 0 dan maksimal 1000 km!\n");
         }
     } while (jarak <= 0 || jarak > 1000);
 
@@ -182,10 +222,8 @@ void searchingData() {
         printf("Belum ada data!\n");
         return;
     }
-
     printf("Masukkan tanggal yang dicari: ");
     scanf("%19s", cari);
-    while (getchar() != '\n');
 
     for (i = 0; i < jumlah; i++) {
         if (strcmp(data[i].tanggal, cari) == 0) {
@@ -202,44 +240,10 @@ void searchingData() {
     }
 }
 
-void muatDataContoh() {
-    char tanggalContoh[5][20] = {
-        "01-12-2026",
-        "02-12-2026",
-        "03-12-2026",
-        "04-12-2026",
-        "05-12-2026"
-    };
-    float jarakContoh[5] = {5.0f, 3.5f, 10.0f, 4.2f, 6.0f};
-    int jamContoh[5] = {0, 0, 1, 0, 0};
-    int menitContoh[5] = {28, 17, 0, 20, 35};
-    int detikContoh[5] = {30, 30, 0, 10, 0};
-    int i;
-
-    for (i = 0; i < 5 && jumlah < MAX; i++) {
-        strcpy(data[jumlah].tanggal, tanggalContoh[i]);
-        data[jumlah].jarak = jarakContoh[i];
-        data[jumlah].jam = jamContoh[i];
-        data[jumlah].menit = menitContoh[i];
-        data[jumlah].detik = detikContoh[i];
-        data[jumlah].totalDetik = jamContoh[i] * 3600 + menitContoh[i] * 60 + detikContoh[i];
-        data[jumlah].pace = hitungPace(data[jumlah].totalDetik, data[jumlah].jarak);
-        jumlah++;
-    }
-
-    printf("5 data contoh lari berhasil dimuat!\n");
-}
-
 int main() {
-    int pilihan, awal;
+    int pilihan;
 
-    printf("Apakah ingin memuat 5 data contoh lari?\n");
-    printf("0. Mulai kosong\n");
-    printf("1. Muat 5 data contoh\n");
-    awal = inputAngka("Pilih (0/1):", 0, 1);
-    if (awal == 1) {
-        muatDataContoh();
-    }
+    dataContoh();
 
     do{
         printf("SISTEM PENCATATAN DAN ANALISIS LARI\n");
